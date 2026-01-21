@@ -2,8 +2,7 @@
 chcp 65001 >nul
 cls
 echo ========================================
-echo    Lottery Program Startup
-echo    Xi'an Zhongke Xiguang Aerospace
+echo    Lucky3D Lottery - One-Click Start
 echo ========================================
 echo.
 
@@ -16,7 +15,7 @@ if %ERRORLEVEL% NEQ 0 (
     exit /b 1
 )
 
-echo [INFO] Node.js version:
+echo [INFO] Node.js version detected.
 node -v
 echo.
 
@@ -33,10 +32,6 @@ if %ERRORLEVEL% NEQ 0 (
     echo [SUCCESS] pnpm installed
     echo.
 )
-
-echo [INFO] pnpm version:
-pnpm -v
-echo.
 
 :: Check if node_modules exists
 if not exist "node_modules\" (
@@ -56,7 +51,7 @@ if not exist "node_modules\" (
 
 :: Start development server
 echo ========================================
-echo [STARTING] Launching lottery program...
+echo [STARTING] Launching Lucky3D Lottery...
 echo ========================================
 echo.
 echo Browser will open automatically

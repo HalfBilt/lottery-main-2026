@@ -1,9 +1,7 @@
-# Lottery Program Startup Script
-# Xi'an Zhongke Xiguang Aerospace Technology Co., Ltd.
+# Lucky3D Lottery Startup Script
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "   Lottery Program Startup" -ForegroundColor Green
-Write-Host "   Xi'an Zhongke Xiguang Aerospace" -ForegroundColor Green
+Write-Host "   Lucky3D Lottery - One-Click Start" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -11,7 +9,7 @@ Write-Host ""
 Write-Host "[INFO] Checking Node.js..." -ForegroundColor Yellow
 if (!(Get-Command node -ErrorAction SilentlyContinue)) {
     Write-Host "[ERROR] Node.js not found!" -ForegroundColor Red
-    Write-Host "Please install Node.js from: https://nodejs.org/" -ForegroundColor Red
+    Write-Host "Please install Node.js from: https://nodejs.org/ (Version >= 18 recommended)" -ForegroundColor Red
     Read-Host "Press Enter to exit"
     exit 1
 }
@@ -55,7 +53,7 @@ if (!(Test-Path "node_modules")) {
 
 # Start development server
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "[STARTING] Launching lottery program..." -ForegroundColor Green
+Write-Host "[STARTING] Launching Lucky3D Lottery..." -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Browser will open automatically" -ForegroundColor Yellow
