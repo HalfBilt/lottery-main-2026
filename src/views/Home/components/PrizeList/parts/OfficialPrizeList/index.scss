@@ -1,0 +1,178 @@
+.scroll-button::before,
+.scroll-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    transform: translate(12px 12px);
+}
+
+.scroll-button::before {
+    transform: translate(0, -6px);
+    opacity: 0.6;
+}
+
+.scroll-button::after {
+    transform: translate(0, 6px);
+    opacity: 0.4;
+}
+
+/* 添加动画效果 */
+.scroll-button-down {
+    animation: bounce-down 2s infinite;
+}
+
+/* 添加动画效果 */
+.scroll-button-up {
+    animation: bounce-up 2s infinite;
+}
+
+.scroll-container,
+.scroll-container-end,
+.no-scroll {
+    background: rgba(15, 23, 42, 0.6);
+    /* 更深沉、协调的透明背景 */
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+    border-radius: 0 16px 16px 0;
+    transition: all 0.3s ease;
+
+    &::before {
+        display: none;
+        /* 移除旧的背景逻辑 */
+    }
+}
+
+.scroll-container {
+    mask-image: linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+}
+
+.scroll-container-end {
+    mask-image: linear-gradient(to bottom, transparent, black 5%, black 100%);
+}
+
+.no-scroll {
+    mask-image: none;
+    padding-bottom: 2rem;
+}
+
+@keyframes bounce-down {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-5px);
+    }
+
+    60% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes bounce-up {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(5px);
+    }
+
+    60% {
+        transform: translateY(2px);
+    }
+}
+
+.scroll-button:hover {
+    transform: translateY(-3px);
+}
+
+.current-prize {
+    position: relative;
+    display: block;
+    overflow: clip;
+    isolation: isolate;
+
+    border-radius: 20px;
+    padding: 3px;
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.3);
+    animation: glass-pulse 4s ease-in-out infinite;
+}
+
+@keyframes glass-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px rgba(234, 179, 8, 0.3);
+    }
+
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 40px rgba(234, 179, 8, 0.5);
+    }
+}
+
+.current-prize::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400%;
+    height: 100%;
+    background: linear-gradient(115deg, #4fcf70, #fad648, #a767e5, #12bcfe, #44ce7b);
+    background-size: 25% 100%;
+    animation: an-at-keyframe-css-at-rule-that-translates-via-the-transform-property-the-background-by-negative-25-percent-of-its-width-so-that-it-gives-a-nice-border-animation_-We-use-the-translate-property-to-have-a-nice-transition-so-it_s-not-a-jerk-of-a-start-or-stop .75s linear infinite;
+    // animation-play-state: paused;
+    translate: -5% 0%;
+    transition: translate 0.25s ease-out;
+    animation-play-state: running;
+    transition-duration: 0.75s;
+    translate: 0% 0%;
+}
+
+.current-prize::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-top-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    z-index: -1;
+}
+
+/* 奖项列表动画 */
+.prize-item-enter-active,
+.prize-item-leave-active {
+    transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
+}
+
+.prize-item-enter-from,
+.prize-item-leave-to {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.9);
+}
+
+.prize-item-move {
+    transition: transform 0.5s ease;
+}
+
+@keyframes an-at-keyframe-css-at-rule-that-translates-via-the-transform-property-the-background-by-negative-25-percent-of-its-width-so-that-it-gives-a-nice-border-animation_-We-use-the-translate-property-to-have-a-nice-transition-so-it_s-not-a-jerk-of-a-start-or-stop {
+    to {
+        transform: translateX(-25%);
+    }
+}

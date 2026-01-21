@@ -1,0 +1,65 @@
+// 这是修改后的 startLottery 函数中的抽奖逻辑部分
+// 从 line 639 开始替换到 line 677
+
+        personPool.value = currentPrize.value.isAll ? notThisPrizePersonList.value : notPersonList.value
+
+        // 自定义抽奖个数
+        let leftover = currentPrize.value.count - currentPrize.value.isUsedCount
+        const customCount = currentPrize.value.separateCount
+        if (customCount && customCount.enable && customCount.countList.length > 0) {
+            for (let i = 0; i < customCount.countList.length; i++) {
+                if (customCount.countList[i].isUsedCount < customCount.countList[i].count) {
+                    leftover = customCount.countList[i].count - customCount.countList[i].isUsedCount
+                    break
+                }
+            }
+        }
+        luckyCount.value = leftover
+        
+        // 实习生优先功能：第一次抽奖时，先抽取所有实习生，不足时用其他人补充
+        if (!hasCompletedAnyLottery.value) {
+            const internPool = personPool.value.filter(person => person.identity === '实习生')
+            const otherPool = personPool.value.filter(person => person.identity !== '实习生')
+            
+            if (internPool.length > 0) {
+                // 先选择所有实习生
+                luckyTargets.value = [...internPool]
+                console.log(`第一轮抽奖：包含所有 ${internPool.length} 名实习生`)
+                
+                // 如果实习生数量不足，从其他人中随机补充
+                if (luckyTargets.value.length < luckyCount.value) {
+                    const needMore = luckyCount.value - luckyTargets.value.length
+                    if (otherPool.length >= needMore) {
+                        const additionalPeople = getRandomElements(otherPool, needMore)
+                        luckyTargets.value = [...luckyTargets.value, ...additionalPeople]
+                        console.log(`实习生不足，从其他人员中随机补充 ${needMore} 人`)
+                    } else {
+                        // 其他人也不够，全部加入
+                        luckyTargets.value = [...luckyTargets.value, ...otherPool]
+                        console.warn(`总人数不足 ${luckyCount.value} 人，实际抽取 ${luckyTargets.value.length} 人`)
+                    }
+                } else if (luckyTargets.value.length > luckyCount.value) {
+                    // 实习生太多，只抽取需要的数量
+                    luckyTargets.value = getRandomElements(internPool, luckyCount.value)
+                    console.log(`实习生人数超过需求，从 ${internPool.length} 名实习生中随机抽取 ${luckyCount.value} 人`)
+                }
+            } else {
+                // 没有实习生，正常抽奖
+                console.warn('未找到实习生，将从所有人员中抽取')
+                luckyTargets.value = getRandomElements(personPool.value, luckyCount.value)
+            }
+        } else {
+            // 非第一轮，正常抽奖
+            luckyTargets.value = getRandomElements(personPool.value, luckyCount.value)
+        }
+        
+        // 验证抽奖人数是否还够
+        if (luckyTargets.value.length < luckyCount.value) {
+            toast.open({
+                message: i18n.global.t('error.personNotEnough'),
+                type: 'warning',
+                position: 'top-right',
+                duration: 10000,
+            })
+            return
+        }
