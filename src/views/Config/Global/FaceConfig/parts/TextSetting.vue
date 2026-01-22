@@ -8,6 +8,8 @@ const topTitleValue = defineModel<string>('topTitleValue', { default: '' })
 const languageValue = defineModel<string>('languageValue', { default: 'zh-CN' })
 const textSizeValue = defineModel<number>('textSizeValue')
 const prizeFontSizeValue = defineModel<number>('prizeFontSizeValue')
+const prizeRibbonFontSizeValue = defineModel<number>('prizeRibbonFontSizeValue')
+const cardPrizeFontSizeValue = defineModel<number>('cardPrizeFontSizeValue')
 const currentFontValue = defineModel<string>('currentFontValue', { default: '', type: String })
 const currentTitleFontValue = defineModel<string>('currentTitleFontValue', { default: '', type: String })
 const titleFontSyncGlobalValue = defineModel<boolean>('titleFontSyncGlobalValue')
@@ -51,6 +53,24 @@ const titleFontSyncGlobalValue = defineModel<boolean>('titleFontSyncGlobalValue'
       </div>
       <input
         v-model="prizeFontSizeValue" type="number" placeholder="Type here"
+        class="w-full max-w-xs input input-bordered"
+      >
+    </label>
+    <label class="w-full max-w-xs form-control">
+      <div class="label">
+        <span class="label-text">全场展示奖项大小</span>
+      </div>
+      <input
+        v-model="prizeRibbonFontSizeValue" type="number" placeholder="Type here"
+        class="w-full max-w-xs input input-bordered"
+      >
+    </label>
+    <label class="w-full max-w-xs form-control">
+      <div class="label">
+        <span class="label-text">卡片中奖文本大小</span>
+      </div>
+      <input
+        v-model="cardPrizeFontSizeValue" type="number" placeholder="Type here"
         class="w-full max-w-xs input input-bordered"
       >
     </label>

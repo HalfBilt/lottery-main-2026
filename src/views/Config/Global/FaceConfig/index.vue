@@ -12,6 +12,8 @@ const {
     languageValue,
     textSizeValue,
     prizeFontSizeValue,
+    prizeRibbonFontSizeValue,
+    cardPrizeFontSizeValue,
     currentFontValue,
     currentTitleFontValue,
     titleFontSyncGlobalValue,
@@ -45,6 +47,8 @@ const {
     isWinMusicValue,
     showAnniversaryValue,
     anniversaryTextValue,
+    prizeRibbonTopValue,
+    sceneTopOffsetValue,
 } = useViewModel()
 </script>
 
@@ -61,6 +65,8 @@ const {
         v-model:language-value="languageValue"
         v-model:text-size-value="textSizeValue"
         v-model:prize-font-size-value="prizeFontSizeValue"
+        v-model:prize-ribbon-font-size-value="prizeRibbonFontSizeValue"
+        v-model:card-prize-font-size-value="cardPrizeFontSizeValue"
         v-model:current-font-value="currentFontValue"
         v-model:current-title-font-value="currentTitleFontValue"
         v-model:title-font-sync-global-value="titleFontSyncGlobalValue"
@@ -75,6 +81,8 @@ const {
         v-model:is-show-id-value="isShowIdValue"
         v-model:is-show-dept-value="isShowDeptValue"
         v-model:is-show-pos-value="isShowPosValue"
+        v-model:prize-ribbon-top-value="prizeRibbonTopValue"
+        v-model:scene-top-offset-value="sceneTopOffsetValue"
         :reset-person-layout="resetPersonLayout"
         :is-row-count-change="isRowCountChange"
       />

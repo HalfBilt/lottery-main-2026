@@ -8,7 +8,7 @@ import { splitName } from '@/utils'
  * @returns { englishName: string; chineseName: string }
  */
 
-export function useElementStyle(element: any, person: IPersonConfig, index: number, patternList: number[], patternColor: string, cardColor: string, cardSize: { width: number, height: number }, textSize: number, mod: 'default' | 'lucky' | 'sphere' = 'default', type: 'add' | 'change' = 'add', displayConfig: { showId: boolean, showDept: boolean, showPos: boolean } = { showId: true, showDept: true, showPos: true }) {
+export function useElementStyle(element: any, person: IPersonConfig, index: number, patternList: number[], patternColor: string, cardColor: string, cardSize: { width: number, height: number }, textSize: number, mod: 'default' | 'lucky' | 'sphere' = 'default', type: 'add' | 'change' = 'add', displayConfig: { showId: boolean, showDept: boolean, showPos: boolean } = { showId: true, showDept: true, showPos: true }, prizeName?: string, prizeTextSize?: number) {
     if (patternList.includes(index + 1) && mod === 'default') {
         element.style.backgroundColor = rgba(patternColor, Math.random() * 0.2 + 0.8)
     }
@@ -211,14 +211,19 @@ export function useElementStyle(element: any, person: IPersonConfig, index: numb
     element.children[2].style.fontSize = `${textSize * 0.5}px`
     // 设置部门和身份的默认值
     element.children[2].innerHTML = ''
-    if (person.department || person.identity) {
+    if (person.department || person.identity || prizeName) {
         // 根据开关决定是否显示
         const deptStr = (displayConfig.showDept && person.department) ? `部门：${person.department}` : ''
         const idStr = (displayConfig.showPos && person.identity) ? `职位：${person.identity}` : ''
+        const prizeStr = prizeName ? `<span style="color: #eab308; font-weight: bold; font-size: ${prizeTextSize || (textSize * 0.5)}px;">奖项：${prizeName}</span>` : ''
 
         // 只有当至少显示一项时才设置 innerHTML
-        if (deptStr || idStr) {
-            element.children[2].innerHTML = `${deptStr}${deptStr && idStr ? '<br/>' : ''}${idStr}`
+        if (deptStr || idStr || prizeStr) {
+            let html = ''
+            if (deptStr) html += deptStr
+            if (idStr) html += (html ? '<br/>' : '') + idStr
+            if (prizeStr) html += (html ? '<br/>' : '') + prizeStr
+            element.children[2].innerHTML = html
             // 强制显示
             element.children[2].style.display = 'block'
         } else {

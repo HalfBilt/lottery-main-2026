@@ -28,7 +28,11 @@ const {
     titleFont, 
     titleFontSyncGlobal,
     showAnniversary,
-    anniversaryText
+    anniversaryText,
+    currentPrize,
+    prizeRibbonFontSize,
+    prizeRibbonTop,
+    sceneTopOffset
 } = viewModel
 const globalConfig = useStore().globalConfig
 
@@ -64,6 +68,47 @@ const { getTopTitle: topTitle, getTextColor: textColor, getTextSize: textSize, g
 
   </div>
 
+  <!-- 当前奖项显示丝带 -->
+  <Transition 
+    enter-active-class="transition duration-700 ease-out" 
+    enter-from-class="opacity-0 -translate-y-10" 
+    enter-to-class="opacity-100 translate-y-0"
+    leave-active-class="transition duration-500 ease-in"
+    leave-from-class="opacity-100 translate-y-0"
+    leave-to-class="opacity-0 -translate-y-10"
+  >
+    <div 
+      v-if="[LotteryStatus.ready, LotteryStatus.running, LotteryStatus.end].includes(currentStatus) && currentPrize"
+      class="fixed left-1/2 -translate-x-1/2 z-[101] pointer-events-none w-full flex justify-center"
+      :style="{ top: `${prizeRibbonTop}px` }"
+    >
+      <div class="relative px-20 py-3 bg-gradient-to-r from-transparent via-yellow-600/20 to-transparent backdrop-blur-sm border-y border-yellow-500/10">
+        <div class="flex flex-col items-center">
+          <div class="flex items-center gap-4 mb-1">
+            <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-yellow-500/50"></span>
+            <span class="text-yellow-500 font-bold tracking-[0.4em] uppercase text-xs opacity-80">正在抽取</span>
+            <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-yellow-500/50"></span>
+          </div>
+          <h2 
+            class="font-black text-white drop-shadow-[0_0_20px_rgba(234,179,8,0.7)] tracking-widest whitespace-nowrap"
+            :style="{ fontSize: `${prizeRibbonFontSize}px`, lineHeight: '1.2' }"
+          >
+            {{ currentPrize.name }}
+          </h2>
+          <div v-if="currentPrize.desc" class="mt-3 text-yellow-100/60 font-medium tracking-[0.2em] italic" :style="{ fontSize: `${Math.max(12, prizeRibbonFontSize * 0.4)}px` }">
+            {{ currentPrize.desc }}
+          </div>
+        </div>
+        
+        <!-- 装饰性光亮点 -->
+        <div class="absolute top-0 left-1/4 w-1 h-1 bg-yellow-400 rounded-full blur-[1px] animate-pulse"></div>
+        <div class="absolute top-0 right-1/4 w-1 h-1 bg-yellow-400 rounded-full blur-[1px] animate-pulse"></div>
+        <div class="absolute bottom-0 left-1/3 w-1.5 h-1.5 bg-yellow-400 rounded-full blur-[1px] animate-pulse delay-700"></div>
+        <div class="absolute bottom-0 right-1/3 w-1.5 h-1.5 bg-yellow-400 rounded-full blur-[1px] animate-pulse delay-700"></div>
+      </div>
+    </div>
+  </Transition>
+
   <!-- 抽奖结果确认对话框 -->
   <Transition enter-active-class="transition duration-300 ease-out" enter-from-class="opacity-0 scale-95" enter-to-class="opacity-100 scale-100" leave-active-class="transition duration-200 ease-in" leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
     <div
@@ -85,10 +130,19 @@ const { getTopTitle: topTitle, getTextColor: textColor, getTextSize: textSize, g
           </h2>
           
           <div class="bg-black/40 rounded-2xl p-6 mb-8 border border-white/5 shadow-inner">
-            <p class="text-xl mb-2 text-white/90 font-medium">
-              本次抽取 <span class="text-yellow-500 font-extrabold text-3xl mx-1 drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]">{{ pendingLotteryResults.length }}</span> 人
+            <p class="text-xl mb-4 text-white/90 font-medium">
+              恭喜获得 <span class="text-yellow-500 font-extrabold text-3xl mx-1 drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]">{{ currentPrize?.name }}</span>
             </p>
-            <p class="text-sm text-gray-400 mt-3 letter-spacing-1">请核对名单无误后点击确认</p>
+            <div class="flex flex-wrap gap-2 justify-center max-h-48 overflow-y-auto custom-scrollbar p-2">
+              <div 
+                v-for="person in pendingLotteryResults" 
+                :key="person.id"
+                class="px-3 py-1 bg-white/10 rounded-lg text-white/80 text-sm border border-white/5"
+              >
+                {{ person.name }}
+              </div>
+            </div>
+            <p class="text-sm text-gray-400 mt-4 letter-spacing-1">本次抽取 {{ pendingLotteryResults.length }} 人，请核对名单无误后点击确认</p>
           </div>
           
           <div class="flex gap-6 justify-center">
@@ -158,5 +212,22 @@ const { getTopTitle: topTitle, getTextColor: textColor, getTextSize: textSize, g
     inset: 0;
     z-index: 2;
     background: transparent !important;
+}
+
+.custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(234, 179, 8, 0.3);
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(234, 179, 8, 0.5);
+  }
 }
 </style>

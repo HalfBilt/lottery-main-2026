@@ -15,6 +15,8 @@ const isShowPrizeListValue = defineModel<boolean>('isShowPrizeListValue', { requ
 const isShowIdValue = defineModel<boolean>('isShowIdValue', { required: false })
 const isShowDeptValue = defineModel<boolean>('isShowDeptValue', { required: false })
 const isShowPosValue = defineModel<boolean>('isShowPosValue', { required: false })
+const prizeRibbonTopValue = defineModel<number>('prizeRibbonTopValue', { required: false })
+const sceneTopOffsetValue = defineModel<number>('sceneTopOffsetValue', { required: false })
 </script>
 
 <template>
@@ -103,6 +105,28 @@ const isShowPosValue = defineModel<boolean>('isShowPosValue', { required: false 
         @change="isShowPosValue = !isShowPosValue"
       >
     </div>
+    <div class="divider">位置调整</div>
+    <label class="w-full max-w-xs form-control">
+      <div class="label">
+        <span class="label-text">全场展示奖项 Top 偏移</span>
+      </div>
+      <input
+        v-model="prizeRibbonTopValue" type="number" placeholder="Enter Top offset (e.g. 80)"
+        class="w-full max-w-xs input input-bordered"
+      >
+    </label>
+    <label class="w-full max-w-xs form-control mt-4">
+      <div class="label">
+        <span class="label-text">主场景 3D 垂直偏移</span>
+      </div>
+      <input
+        v-model="sceneTopOffsetValue" type="number" placeholder="Enter Y offset (e.g. 800)"
+        class="w-full max-w-xs input input-bordered"
+      >
+      <div class="label">
+        <span class="text-xs opacity-50">控制球体和网格布局的上下位置</span>
+      </div>
+    </label>
   </fieldset>
 </template>
 

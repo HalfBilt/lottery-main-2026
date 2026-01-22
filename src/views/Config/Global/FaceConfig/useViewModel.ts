@@ -39,6 +39,10 @@ export function useViewModel() {
         getShowAnniversary: showAnniversary,
         getAnniversaryText: anniversaryText,
         getPrizeFontSize: prizeFontSize,
+        getPrizeRibbonFontSize: prizeRibbonFontSize,
+        getCardPrizeFontSize: cardPrizeFontSize,
+        getPrizeRibbonTop: prizeRibbonTop,
+        getSceneTopOffset: sceneTopOffset,
     } = storeToRefs(globalConfig)
     const { getAlreadyPersonList: alreadyPersonList, getNotPersonList: notPersonList } = storeToRefs(personConfig)
 
@@ -66,6 +70,10 @@ export function useViewModel() {
     const showAnniversaryValue = ref(structuredClone(showAnniversary.value))
     const anniversaryTextValue = ref(structuredClone(anniversaryText.value))
     const prizeFontSizeValue = ref(structuredClone(prizeFontSize.value))
+    const prizeRibbonFontSizeValue = ref(structuredClone(prizeRibbonFontSize.value))
+    const cardPrizeFontSizeValue = ref(structuredClone(cardPrizeFontSize.value))
+    const prizeRibbonTopValue = ref(structuredClone(prizeRibbonTop.value))
+    const sceneTopOffsetValue = ref(structuredClone(sceneTopOffset.value))
     const formData = ref({
         rowCount: rowCountValue,
     })
@@ -260,6 +268,18 @@ export function useViewModel() {
     watch(prizeFontSizeValue, (val: number) => {
         globalConfig.setPrizeFontSize(val)
     })
+    watch(prizeRibbonFontSizeValue, (val: number) => {
+        globalConfig.setPrizeRibbonFontSize(val)
+    })
+    watch(cardPrizeFontSizeValue, (val: number) => {
+        globalConfig.setCardPrizeFontSize(val)
+    })
+    watch(prizeRibbonTopValue, (val: number) => {
+        globalConfig.setPrizeRibbonTop(val)
+    })
+    watch(sceneTopOffsetValue, (val: number) => {
+        globalConfig.setSceneTopOffset(val)
+    })
     watch(textSizeValue, (val: number) => {
         globalConfig.setTextSize(val)
     })
@@ -313,5 +333,9 @@ export function useViewModel() {
         showAnniversaryValue,
         anniversaryTextValue,
         prizeFontSizeValue,
+        prizeRibbonFontSizeValue,
+        cardPrizeFontSizeValue,
+        prizeRibbonTopValue,
+        sceneTopOffsetValue,
     }
 }

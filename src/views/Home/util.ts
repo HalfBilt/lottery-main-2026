@@ -36,14 +36,14 @@ export function initTableData({ allPersonList, rowCount }: { allPersonList: IPer
  * @param2 cardSize 卡片的大小
  * @returns  Object3D[]
  */
-export function createTableVertices({ tableData, rowCount, cardSize }: { tableData: IPersonConfig[], rowCount: number, cardSize: { width: number, height: number } }): Object3D[] {
+export function createTableVertices({ tableData, rowCount, cardSize, sceneTopOffset = 800 }: { tableData: IPersonConfig[], rowCount: number, cardSize: { width: number, height: number }, sceneTopOffset?: number }): Object3D[] {
     const tableLen = tableData.length
     const objects: Object3D[] = []
     for (let i = 0; i < tableLen; i++) {
         const object = new Object3D()
 
         object.position.x = tableData[i].x * (cardSize.width + 40) - rowCount * 90
-        object.position.y = -tableData[i].y * (cardSize.height + 20) + 1000
+        object.position.y = -tableData[i].y * (cardSize.height + 20) + sceneTopOffset
         object.position.z = 0
         objects.push(object)
         // targets.table.push(object)
@@ -55,7 +55,7 @@ export function createTableVertices({ tableData, rowCount, cardSize }: { tableDa
  * @param0 objectsLength 物体的个数
  * @returns Object3D[]
  */
-export function createSphereVertices({ objectsLength }: { objectsLength: number }): Object3D[] {
+export function createSphereVertices({ objectsLength, sceneTopOffset = 0 }: { objectsLength: number, sceneTopOffset?: number }): Object3D[] {
     let i = 0
     const resObjects: Object3D[] = []
     // const objLength = objects.value.length
@@ -67,7 +67,7 @@ export function createSphereVertices({ objectsLength }: { objectsLength: number 
         const object = new Object3D()
 
         object.position.x = 800 * Math.cos(theta) * Math.sin(phi)
-        object.position.y = 800 * Math.sin(theta) * Math.sin(phi)
+        object.position.y = 800 * Math.sin(theta) * Math.sin(phi) + (sceneTopOffset - 800) // 动态偏移，减去800是因为sphere基准是0
         object.position.z = -800 * Math.cos(phi)
 
         // rotation object

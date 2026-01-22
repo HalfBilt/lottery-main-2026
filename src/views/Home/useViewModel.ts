@@ -54,6 +54,10 @@ export function useViewModel() {
         getShowAnniversary: showAnniversary,
         getAnniversaryText: anniversaryText,
         getPrizeFontSize: prizeFontSize,
+        getPrizeRibbonFontSize: prizeRibbonFontSize,
+        getCardPrizeFontSize: cardPrizeFontSize,
+        getPrizeRibbonTop: prizeRibbonTop,
+        getSceneTopOffset: sceneTopOffset,
     } = storeToRefs(globalConfig)
     // three初始值
     const ballRotationY = ref(0)
@@ -160,13 +164,10 @@ export function useViewModel() {
             scene.value.add(object)
 
             objects.value.push(object)
+            // 创建横铺的界面
+            const sphereVertices = createSphereVertices({ objectsLength: objects.value.length, sceneTopOffset: sceneTopOffset.value })
+            targets.sphere = sphereVertices
         }
-        // 创建横铺的界面
-        const tableVertices = createTableVertices({ tableData: tableData.value, rowCount: rowCount.value, cardSize: cardSize.value })
-        targets.table = tableVertices
-        // 创建球体
-        const sphereVertices = createSphereVertices({ objectsLength: objects.value.length })
-        targets.sphere = sphereVertices
         window.addEventListener('resize', onWindowResize, false)
         transform(targets.table, 1000)
         render()
@@ -730,7 +731,7 @@ export function useViewModel() {
                 }, 1200)
                 .easing(TWEEN.Easing.Exponential.InOut)
                 .onStart(() => {
-                    item.element = useElementStyle(item.element, person, cardIndex, patternList.value, patternColor.value, luckyColor.value, finalCardSize, textSize.value * textScale, 'lucky', 'change', { showId: isShowId.value, showDept: isShowDept.value, showPos: isShowPos.value })
+                    item.element = useElementStyle(item.element, person, cardIndex, patternList.value, patternColor.value, luckyColor.value, finalCardSize, textSize.value * textScale, 'lucky', 'change', { showId: isShowId.value, showDept: isShowDept.value, showPos: isShowPos.value }, currentPrize.value.name, cardPrizeFontSize.value)
                     // 隐藏所有非中奖的卡片（旋转球体）
                     objects.value.forEach((obj, idx) => {
                         if (!luckyCardList.value.includes(idx)) {
@@ -1116,6 +1117,11 @@ export function useViewModel() {
         titleFontSyncGlobal,
         showAnniversary,
         anniversaryText,
+        currentPrize,
         prizeFontSize,
+        prizeRibbonFontSize,
+        cardPrizeFontSize,
+        prizeRibbonTop,
+        sceneTopOffset,
     }
 }

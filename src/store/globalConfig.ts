@@ -34,6 +34,10 @@ export const useGlobalConfig = defineStore('global', {
                     titleFont: '微软雅黑',
                     titleFontSyncGlobal: true,
                     prizeFontSize: 14,
+                    prizeRibbonFontSize: 32,
+                    cardPrizeFontSize: 12,
+                    prizeRibbonTop: 80,
+                    sceneTopOffset: 800,
                 },
                 musicList: defaultMusicList as IMusic[],
                 imageList: defaultImageList as IImage[],
@@ -158,6 +162,22 @@ export const useGlobalConfig = defineStore('global', {
         // 获取奖项列表文字大小
         getPrizeFontSize(state) {
             return state.globalConfig.theme.prizeFontSize
+        },
+        // 获取奖项展示丝带文字大小
+        getPrizeRibbonFontSize(state) {
+            return state.globalConfig.theme.prizeRibbonFontSize || 32
+        },
+        // 获取卡片奖项展示文字大小
+        getCardPrizeFontSize(state) {
+            return state.globalConfig.theme.cardPrizeFontSize || 12
+        },
+        // 获取奖项展示丝带顶部偏移
+        getPrizeRibbonTop(state) {
+            return state.globalConfig.theme.prizeRibbonTop || 80
+        },
+        // 获取场景垂直偏移
+        getSceneTopOffset(state) {
+            return state.globalConfig.theme.sceneTopOffset || 800
         },
     },
     actions: {
@@ -319,6 +339,22 @@ export const useGlobalConfig = defineStore('global', {
         setPrizeFontSize(prizeFontSize: number) {
             this.globalConfig.theme.prizeFontSize = prizeFontSize
         },
+        // 设置奖项展示丝带文字大小
+        setPrizeRibbonFontSize(prizeRibbonFontSize: number) {
+            this.globalConfig.theme.prizeRibbonFontSize = prizeRibbonFontSize
+        },
+        // 设置卡片奖项展示文字大小
+        setCardPrizeFontSize(cardPrizeFontSize: number) {
+            this.globalConfig.theme.cardPrizeFontSize = cardPrizeFontSize
+        },
+        // 设置奖项展示丝带顶部偏移
+        setPrizeRibbonTop(prizeRibbonTop: number) {
+            this.globalConfig.theme.prizeRibbonTop = prizeRibbonTop
+        },
+        // 设置场景垂直偏移
+        setSceneTopOffset(sceneTopOffset: number) {
+            this.globalConfig.theme.sceneTopOffset = sceneTopOffset
+        },
         // 重置所有配置
         reset() {
             this.globalConfig = {
@@ -349,6 +385,10 @@ export const useGlobalConfig = defineStore('global', {
                     titleFont: '微软雅黑',
                     titleFontSyncGlobal: true,
                     prizeFontSize: 14,
+                    prizeRibbonFontSize: 32,
+                    cardPrizeFontSize: 12,
+                    prizeRibbonTop: 80,
+                    sceneTopOffset: 800,
                 },
                 musicList: defaultMusicList as IMusic[],
                 imageList: defaultImageList as IImage[],
